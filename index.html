@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signal Harbor</title>
+<style>
+body { margin: 0; padding: 1.5rem; background: #091727; color: #e6edf6; font: 16px system-ui, sans-serif }
+main { max-width: 42rem; margin: auto }
+h1 { margin: 0; letter-spacing: -.04em }
+p { color: #adc6dc }
+#board { display: grid; grid-template-columns: repeat(6, 1fr); gap: .35rem; max-width: 34rem }
+button { font: inherit; color: inherit; background: #17314c; border: 1px solid #456481; border-radius: .4rem; cursor: pointer }
+#board button { position: relative; aspect-ratio: 1; font-size: clamp(1rem, 6vw, 2.25rem) }
+#board button[data-marker]:not([data-marker=""])::after { content: attr(data-marker); position: absolute; inset: auto 0 .15rem; font-size: clamp(.45rem, 1.6vw, .7rem); color: #ffda7a }
+#board button.lit { background: #176451; border-color: #6cebba }
+#board button:focus-visible { outline: .2rem solid #ffda7a; outline-offset: .1rem }
+#controls button { padding: .55rem .85rem }
+#controls button:disabled { opacity: .45; cursor: default }
+</style>
+<main>
+<h1>Signal Harbor</h1>
+<p>Connect the lighthouse to every buoy. Click a tile to rotate it, or use Tab to enter the board, arrow keys to move, and Enter to rotate.</p>
+<p id="status" role="status"></p>
+<div id="board" aria-label="Harbor cable tiles"></div>
+<p id="controls"><button id="restart" type="button">Restart harbor</button> <button id="next" type="button">Next harbor</button></p>
+</main>
+<script src="harbor.js"></script>
+</html>
